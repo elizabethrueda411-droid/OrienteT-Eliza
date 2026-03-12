@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oriente Tech | Institución Educativa Virtual</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* =========================================
+           1. VARIABLES Y ESTILOS BASE
+        ========================================= */
+        :root {
+            --purple-pastel: #bca0dc; 
+            --pink-neon: #ff1493;    
+            --dark-bg: #111116;      
+            --light-bg: #f4f4f8;     
+            --text-dark: #2d2d35;    
+            --neon-shadow: 0 0 15px rgba(188, 160, 220, 0.4); 
+            --transition: all 0.3s ease-in-out;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* =========================================
+           2. HEADER (BARRA SUPERIOR)
+        ========================================= */
+        .main-header {
+            position: fixed;
+            top: 0; width: 100%; height: 80px;
+            background-color: var(--dark-bg);
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0 5%; z-index: 1000;
+        }
+
+        .logo {
+            font-family: 'Pacifico', cursive;
+            color: var(--purple-pastel);
+            font-size: 2rem;
+            text-decoration: none;
+        }
+
+        .nav-menu { display: flex; list-style: none; gap: 25px; }
+        .nav-menu a {
+            text-decoration: none; color: white;
+            font-weight: 600; font-size: 1.1rem;
+        }
+        .pink-initial { color: var(--pink-neon); }
+
+        .btn-inscripcion {
+            background: linear-gradient(45deg, var(--pink-neon), var(--purple-pastel), var(--pink-neon));
+            background-size: 200% 200%;
+            color: white; text-decoration: none;
+            padding: 10px 25px; border-radius: 30px;
+            font-weight: 700; animation: gradientShift 3s ease infinite;
+            border: none; cursor: pointer;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* =========================================
+           3. CUERPO (GRILLA DE CURSOS)
+        ========================================= */
+        .main-content { margin-top: 120px; padding: 40px 5%; max-width: 1200px; margin-inline: auto; }
+        .section-title { text-align: center; font-size: 2.5rem; margin-bottom: 50px; }
+
+        .courses-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .course-block {
+            background: white; border-radius: 15px; height: 250px;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            box-shadow: var(--neon-shadow); border: 1px solid rgba(188, 160, 220, 0.2);
+            transition: var(--transition); cursor: pointer;
+        }
+
+        .course-block:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 0 25px rgba(188, 160, 220, 0.8);
+        }
+
+        .course-icon { font-size: 4rem; margin-bottom: 20px; color: var(--text-dark); }
+        .course-title { font-size: 1.4rem; font-weight: 700; text-transform: uppercase; }
+
+        /* =========================================
+           4. FOOTER (FORMULARIO FORMSPREE)
+        ========================================= */
+        .main-footer {
+            background: white; padding: 60px 5%; margin-top: 80px;
+            border-top: 2px solid var(--purple-pastel);
+        }
+
+        .enrollment-form {
+            display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;
+            max-width: 900px; margin: 0 auto;
+        }
+
+        .form-group { display: flex; flex-direction: column; }
+        .full-width { grid-column: span 2; }
+
+        .form-group label { font-weight: 600; margin-bottom: 5px; }
+        .form-group input, .form-group select {
+            padding: 12px; border-radius: 8px; border: 1px solid #ccc;
+            font-family: 'Rajdhani'; font-size: 1rem;
+        }
+
+        .btn-submit {
+            grid-column: span 2; background: var(--text-dark);
+            color: white; padding: 15px; border: none; border-radius: 8px;
+            font-weight: 700; cursor: pointer; transition: var(--transition);
+        }
+
+        .btn-submit:hover { background: var(--purple-pastel); }
+
+        /* =========================================
+           5. CHATBOT T.I.N.A (SISTEMA COMPLETO)
+        ========================================= */
+        .tina-container { position: fixed; bottom: 30px; right: 30px; z-index: 2000; }
+
+        /* Burbuja Arcoíris */
+        .tina-btn {
+            width: 70px; height: 70px; background-color: #8a2be2;
+            color: white; border: none; border-radius: 50%;
+            font-size: 1.8rem; font-weight: bold; cursor: pointer;
+            display: flex; justify-content: center; align-items: center;
+            animation: rainbowShadow 4s linear infinite; transition: 0.3s;
+        }
+
+        @keyframes rainbowShadow {
+            0% { box-shadow: 0 0 20px 5px #ff0000; }
+            33% { box-shadow: 0 0 20px 5px #00ff00; }
+            66% { box-shadow: 0 0 20px 5px #0000ff; }
+            100% { box-shadow: 0 0 20px 5px #ff0000; }
+        }
+
+        /* Ventana del Chat */
+        .tina-window {
+            width: 350px; height: 480px; background: #fcfcfd;
+            border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            display: none; flex-direction: column; overflow: hidden;
+            margin-bottom: 20px; border: 1px solid rgba(188, 160, 220, 0.3);
+        }
+
+        .tina-header {
+            background: var(--purple-pastel); color: white;
+            padding: 15px; display: flex; justify-content: space-between;
+        }
+
+        .tina-body { flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+
+        /* Burbujas de Chat */
+        .tina-msg { padding: 10px 15px; border-radius: 15px; font-size: 0.95rem; max-width: 80%; }
+        .tina-bot { background: #eaddf7; align-self: flex-start; border-bottom-left-radius: 2px; }
+        .tina-user { background: #dcedf6; align-self: flex-end; border-bottom-right-radius: 2px; }
+
+        .tina-footer { padding: 10px; display: flex; gap: 10px; border-top: 1px solid #eee; }
+        .tina-footer input { flex: 1; padding: 10px; border-radius: 20px; border: 1px solid #ddd; outline: none; }
+        .tina-footer button { background: var(--purple-pastel); border: none; color: white; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu { display: none; }
+            .enrollment-form { grid-template-columns: 1fr; }
+            .tina-window { width: 280px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <a href="#" class="logo">Oriente Tech</a>
+        <nav>
+            <ul class="nav-menu">
+                <li><a href="#"><span class="pink-initial">I</span>nicio</a></li>
+                <li><a href="#"><span class="pink-initial">B</span>ootcamps</a></li>
+                <li><a href="#"><span class="pink-initial">M</span>odalidades</a></li>
+                <li><a href="#"><span class="pink-initial">B</span>eneficios</a></li>
+                <li><a href="#"><span class="pink-initial">P</span>rocesos</a></li>
+                <li><a href="#formulario"><span class="pink-initial">C</span>AMPUS</a></li>
+            </ul>
+        </nav>
+        <a href="#formulario" class="btn-inscripcion">INSCRIPCION</a>
+    </header>
+
+    <main class="main-content">
+        <h1 class="section-title">Programas Especializados</h1>
+        <article class="courses-container">
+            <article class="course-block"><i class="fas fa-shield-halved course-icon"></i><h3 class="course-title">Ciber seguridad</h3></article>
+            <article class="course-block"><i class="fas fa-code course-icon"></i><h3 class="course-title">Programación</h3></article>
+            <article class="course-block"><i class="fas fa-robot course-icon"></i><h3 class="course-title">IA</h3></article>
+            <article class="course-block"><i class="fas fa-chart-line course-icon"></i><h3 class="course-title">Datos</h3></article>
+            <article class="course-block"><i class="fas fa-link course-icon"></i><h3 class="course-title">Blockchain</h3></article>
+            <article class="course-block"><i class="fas fa-cloud-arrow-up course-icon"></i><h3 class="course-title">Nube</h3></article>
+        </article>
+    </main>
+
+    <footer class="main-footer" id="formulario">
+        <form action="https://formspree.io/f/TU_ID_AQUI" method="POST" class="enrollment-form">
+            <div class="form-group"><label>Primer Nombre</label><input type="text" name="name" required></div>
+            <div class="form-group"><label>Primer Apellido</label><input type="text" name="surname" required></div>
+            <div class="form-group"><label>Fecha Nacimiento</label><input type="date" name="birth"></div>
+            <div class="form-group"><label>Género</label><select name="gender"><option>Femenino</option><option>Masculino</option></select></div>
+            <div class="form-group"><label>Documento</label><input type="number" name="id_num"></div>
+            <div class="form-group"><label>Celular</label><input type="tel" name="phone"></div>
+            <div class="form-group full-width"><label>Correo Electrónico</label><input type="email" name="email" required></div>
+            <button type="submit" class="btn-submit">Enviar Inscripción</button>
+        </form>
+    </footer>
+
+    <div class="tina-container">
+        <div class="tina-window" id="tinaWindow">
+            <div class="tina-header">
+                <span class="tina-name">T.I.N.A</span>
+                <button class="tina-close" id="closeTina"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="tina-body" id="tinaBody">
+                <div class="tina-msg tina-bot">¡Hola! Soy T.I.N.A. ¿Consultas sobre cursos, horarios o contacto?</div>
+            </div>
+            <div class="tina-footer">
+                <input type="text" id="tinaInput" placeholder="Escribe...">
+                <button id="tinaSend"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+        <button class="tina-btn" id="tinaBtn">:)</button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const btn = document.getElementById('tinaBtn');
+            const win = document.getElementById('tinaWindow');
+            const close = document.getElementById('closeTina');
+            const input = document.getElementById('tinaInput');
+            const send = document.getElementById('tinaSend');
+            const body = document.getElementById('tinaBody');
+
+            btn.onclick = () => { win.style.display = win.style.display === 'flex' ? 'none' : 'flex'; };
+            close.onclick = () => { win.style.display = 'none'; };
+
+            function addMsg(text, type) {
+                const d = document.createElement('div');
+                d.className = `tina-msg tina-${type}`;
+                d.innerText = text;
+                body.appendChild(d);
+                body.scrollTop = body.scrollHeight;
+            }
+
+            function getResp(val) {
+                const v = val.toLowerCase();
+                if(v.includes('horario')) return "Clases en vivo: Lun-Vie 6:30 PM a 9:00 PM. Plataforma 24/7.";
+                if(v.includes('curso')) return "Ofrecemos IA, Programación, Ciberseguridad, Blockchain, Datos y Nube.";
+                if(v.includes('contacto')) return "Tel: +57 300 123 4567 | Email: admisiones@orientetech.edu";
+                return "Soy T.I.N.A. Puedo ayudarte con horarios, cursos y medios de contacto.";
+            }
+
+            send.onclick = () => {
+                if(input.value.trim()){
+                    addMsg(input.value, 'user');
+                    const r = getResp(input.value);
+                    input.value = '';
+                    setTimeout(() => addMsg(r, 'bot'), 600);
+                }
+            };
+            input.onkeypress = (e) => { if(e.key === 'Enter') send.click(); };
+        });
+    </script>
+</body>
+</html>
